@@ -16,11 +16,13 @@ Bilgi Arena bilgi yarışması uygulamasının yönetim paneli. Yetkili yönetic
 
 ## Ekran görüntüsü
 
+### Dashboard
+
+![Bilgi Arena Admin Paneli — dashboard](screenshots/Ekran%20görüntüsü%202026-12-18%20051531.png)
+
 ### Soru yönetimi
 
 ![Bilgi Arena Admin Paneli — soru yönetimi](screenshots/Ekran%20görüntüsü%202026-12-18%20051544.png)
-
-> Dashboard ekran görüntüsü, katılımcı e-posta adresi içerebildiğinden bu herkese açık depoya eklenmedi. Yeni bir ekran görüntüsü eklemeden önce gerçek kullanıcı verilerini anonimleştirin.
 
 ## Teknolojiler
 
