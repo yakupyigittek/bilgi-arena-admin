@@ -1,6 +1,6 @@
 # Bilgi Arena Admin Paneli
 
-Bilgi Arena bilgi yarışması uygulamasının yönetim paneli. Yetkili yöneticiler; soru, kategori ve yarışmaları yönetebilir, katılımcı/cevap verilerini ve puan istatistiklerini inceleyebilir. Bu depo **admin arayüzünü** içerir; Bilgi Arena'nın katılımcı uygulaması değildir.
+Bilgi Arena bilgi yarışması uygulamasının yönetim paneli. Yetkili yöneticiler; soru, kategori ve yarışmaları yönetebilir, katılımcı/cevap verilerini ve puan istatistiklerini inceleyebilir. Bu depo **admin arayüzünü** içerir.
 
 ## Özellikler
 
@@ -92,22 +92,3 @@ Bilgi Arena bilgi yarışması uygulamasının yönetim paneli. Yetkili yönetic
 Panel, mevcut Bilgi Arena Firebase projesindeki şu koleksiyonlarla çalışacak şekilde hazırlanmıştır:
 
 `admin`, `kullanici`, `kategori`, `soru`, `yarisma`, `yarisma_soru`, `yarisma_katilim`, `kullanici_cevap` ve `config`.
-
-Alan adları/şema uygulamanın mevcut verilerine bağlıdır. Firestore kuralları bu depoda sağlanmaz; çünkü admin paneli ile katılımcı uygulamasının okuma/yazma ihtiyaçları birlikte değerlendirilmelidir.
-
-## Güvenlik notları — herkese açmadan önce
-
-- **Eski varsayılan parolayı değiştirin.** Önceki sürümlerde sabit bir yönetici hesabı/parolası kullanılmış olabilir. Firebase Authentication'da bu hesap varsa parolasını derhal değiştirin veya hesabı silip güçlü yeni bir hesap oluşturun. Parolanın geçmişte başka yerde kullanılıp kullanılmadığını da kontrol edin.
-- **Yayınlanan Git geçmişini inceleyin.** Kaynak kodundan silmek, daha önce yayımlanmış Git commit'lerindeki bilgileri silmez. Bu public depo için eski geliştirme commit'lerini taşımayan temiz bir yayın geçmişi kullanılmalıdır. Geçmişte sızmış parola/anahtar varsa onu geçersiz kılın; sadece commit'i silmek yeterli değildir.
-- **Firestore Security Rules gerçek güvenlik sınırıdır.** React route koruması ve arayüz kontrolleri güvenlik kuralı değildir. Firestore'u test/açık kurallarla yayınlamayın; admin erişimini doğrulayın ve katılımcı uygulamasının ihtiyaç duyduğu erişimi ayrıca, en az ayrıcalık ilkesiyle tanımlayıp Firebase Emulator Suite ile test edin.
-- **Admin yetkilerini istemciden verilebilir hale getirmeyin.** `admin` koleksiyonuna istemci tarafından belge oluşturma/güncelleme/silme izni vermeyin; aksi halde kullanıcı kendisini yönetici olarak kaydedebilir. Yönetici belgelerini yalnızca güvenilir yönetim kanalından oluşturun. Kurallar, uygulamanın ihtiyaç duyduğu UID belgesini okumaya izin verirken admin listesi ve tüm diğer veri erişimlerini ayrıca sınırlamalıdır.
-- **Firebase Web API key gizli anahtar değildir.** Tarayıcı uygulamasına gömülen Firebase Web yapılandırması derlenmiş uygulamada görülebilir. `.env` dosyası derleme girdilerini düzenler, değerleri son kullanıcıdan gizlemez. API key'i uygun HTTP referrer/API kısıtlarıyla sınırlandırın; yetkilendirmeyi Authentication ve Firestore kurallarıyla uygulayın.
-- Servis hesabı JSON'u, özel anahtar, `.env`, dışa aktarılmış veritabanı ve gerçek kullanıcı verilerini bu depoya eklemeyin. Yönetici eklemeyi yalnızca Firebase Console veya güvenli, sunucu tarafı yönetim süreciyle yapın.
-- Public depoda paylaşılan ekran görüntülerinin e-posta, kullanıcı adı, katılım/cevap verisi veya başka kişisel bilgi içermediğini doğrulayın.
-
-Bu depoda Firebase Security Rules dosyası bulunmadığından, mevcut projenizin kurallarını Firebase Console'da ayrıca inceleyin. Bu README kuralların güvenli olduğunu iddia etmez.
-
-## Lisans
-
-Bu depoda henüz bir açık kaynak lisansı tanımlanmamıştır. Bir lisans dosyası eklenene kadar bu kodun yeniden kullanım ve dağıtım izinleri verilmiş sayılmaz.
-
